@@ -132,7 +132,7 @@ def board_html():
     rows = ['<div class="brow bhead"><span>Where the wine is from</span><span>Status</span></div>']
     for a, b in BOARD:
         rows.append('<p class="brow"><span class="bfrom">%s &middot; %s</span><span class="bst">Pouring</span></p>' % (a, b))
-    rows.append('<p class="brow bmore"><span class="bfrom">And more from around the world</span><span class="bst">On the list</span></p>')
+    rows.append('<p class="brow bmore"><span class="bfrom">And more from the world</span><span class="bst">On the list</span></p>')
     return ('<section class="board" aria-label="Wine origins pouring now">\n'
             '<p class="lab boardlab">Arrivals &#8212; the cellar</p>\n%s\n</section>' % "\n".join(rows))
 
