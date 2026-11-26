@@ -163,7 +163,7 @@ home += ('<section class="band grand"><div class="wrap">\n'
          '</div></section>\n')
 home += ('<section class="wrap quoteband">\n'
          '<blockquote>&#8220;We wanted to do something completely different, and so we did.&#8221;</blockquote>\n'
-         '<p class="attrib">Lorena San Martin &#183; co-owner, with Maria Huertas &#183; the pair behind Blue Tortuga Bistro &amp; Bar</p>\n'
+         '<p class="attrib">Lorena San Martin &#183; co-owner, with Maria Huertas &#183; <span class="nobr">the pair behind Blue Tortuga Bistro &amp; Bar</span></p>\n'
          '</section>\n')
 home += ('<section class="wrap split">\n'
          '<div>\n<p class="lab">The kitchen</p>\n<h2>Small plates, big pairings</h2>\n'
