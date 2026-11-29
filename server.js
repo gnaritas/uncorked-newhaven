@@ -103,10 +103,17 @@ const server = http.createServer(async (req, res) => {
   // (funnel_aggregate + pilot spec); /pixel.gif kept for the on-page footer pixel.
   if ((p === "/open" || p === "/pixel.gif") && (req.method === "GET" || req.method === "HEAD")) {
     const buf = fs.readFileSync(path.join(__dirname, "pixel.gif"));
+    // canonical OPEN JSON line for /open?t=<token>; footer /pixel.gif stays silent (t_cad1f16e 2026-11-28)
+    console.log("OPEN " + SITE + " " + JSON.stringify({ t: (url.searchParams.get("t") || "").slice(0, 120), ua: (req.headers["user-agent"] || "").slice(0, 60), ts: new Date().toISOString() }));
     res.writeHead(200, { "content-type": "image/gif", "cache-control": "no-store, no-cache, must-revalidate", "x-rails": "pixel" });
     return res.end(buf);
   }
 
+  // canonical CLICK line: funnel_aggregate parses CLICK <label> {json}; c = utm_content (t_cad1f16e 2026-11-28)
+  if ((req.url || "").indexOf("utm_") !== -1 && (req.method === "GET" || req.method === "HEAD")) {
+    const cq = url.searchParams;
+    console.log("CLICK " + SITE + " " + JSON.stringify({ c: (cq.get("utm_content") || "").slice(0, 120), path: p.slice(0, 100), ua: (req.headers["user-agent"] || "").slice(0, 60), ts: new Date().toISOString() }));
+  }
   if (req.method === "POST" && p === "/contact") {
     let body = "";
     req.on("data", (c) => { if (body.length < 64 * 1024) body += c; });
